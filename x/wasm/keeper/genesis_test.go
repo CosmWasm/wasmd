@@ -644,6 +644,32 @@ func TestImportContractWithCodeHistoryPreserved(t *testing.T) {
 		},
 	}
 	assert.Equal(t, expHistory, keeper.GetContractHistory(ctx, contractAddr))
+
+	// verify history positions start at 1, the same as appendToContractHistory on an empty history
+	store := keeper.storeService.OpenKVStore(ctx)
+	for pos, exp := range expHistory {
+		bz, err := store.Get(types.GetContractCodeHistoryElementKey(contractAddr, uint64(pos+1)))
+		require.NoError(t, err)
+		assert.Equal(t, keeper.cdc.MustMarshal(&exp), bz, "position %d", pos+1)
+	}
+	for _, pos := range []uint64{0, uint64(len(expHistory) + 1)} {
+		has, err := store.Has(types.GetContractCodeHistoryElementKey(contractAddr, pos))
+		require.NoError(t, err)
+		assert.False(t, has, "unexpected history entry at position %d", pos)
+	}
+	// and new entries are appended after the imported ones
+	newEntry := types.ContractCodeHistoryEntry{
+		Operation: types.ContractCodeHistoryOperationTypeMigrate,
+		CodeID:    1,
+		Updated:   &types.AbsoluteTxPosition{BlockHeight: 300, TxIndex: 1},
+		Msg:       []byte(`{}`),
+	}
+	require.NoError(t, keeper.appendToContractHistory(ctx, contractAddr, newEntry))
+	bz, err := store.Get(types.GetContractCodeHistoryElementKey(contractAddr, uint64(len(expHistory)+1)))
+	require.NoError(t, err)
+	assert.Equal(t, keeper.cdc.MustMarshal(&newEntry), bz)
+	assert.Equal(t, append(expHistory, newEntry), keeper.GetContractHistory(ctx, contractAddr))
+
 	id, err := keeper.PeekAutoIncrementID(ctx, types.KeySequenceCodeID)
 	require.NoError(t, err)
 	assert.Equal(t, uint64(2), id)
