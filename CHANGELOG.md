@@ -4,6 +4,8 @@
 
 [Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.70.5...HEAD)
 
+- Speed up genesis import of contract code history [\#2350](https://github.com/CosmWasm/wasmd/issues/2350)
+
 ## [v0.70.5](https://github.com/CosmWasm/wasmd/tree/v0.70.5) (2026-10-09)
 
 [Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.70.4...v0.70.5)

@@ -101,3 +101,33 @@ func BenchmarkCompilation(b *testing.B) {
 		})
 	}
 }
+
+// BenchmarkImportContract measures the genesis import of contracts with a code history
+// into a store that already holds many imported contracts.
+func BenchmarkImportContract(b *testing.B) {
+	const preImported = 10_000
+	ctx, keepers := createTestInput(b, false, AvailableCapabilities, types.DefaultNodeConfig(), types.VMConfig{}, dbm.NewMemDB())
+	k := keepers.WasmKeeper
+	codeID := StoreHackatomExampleContract(b, ctx, keepers).CodeID
+	contractInfo := types.ContractInfoFixture(func(c *types.ContractInfo) { c.CodeID = codeID })
+	history := []types.ContractCodeHistoryEntry{
+		types.ContractCodeHistoryEntryFixture(func(e *types.ContractCodeHistoryEntry) { e.CodeID = codeID }),
+		types.ContractCodeHistoryEntryFixture(func(e *types.ContractCodeHistoryEntry) {
+			e.Operation = types.ContractCodeHistoryOperationTypeMigrate
+			e.CodeID = codeID
+		}),
+	}
+	var instanceID uint64
+	importNext := func() {
+		instanceID++
+		addr := BuildContractAddressClassic(codeID, instanceID)
+		require.NoError(b, k.importContract(ctx, addr, &contractInfo, nil, history))
+	}
+	for range preImported {
+		importNext()
+	}
+	b.ResetTimer()
+	for b.Loop() {
+		importNext()
+	}
+}
