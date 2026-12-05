@@ -2,7 +2,13 @@
 
 ## [Unreleased](https://github.com/CosmWasm/wasmd/tree/HEAD)
 
-[Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.70.5...HEAD)
+[Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.70.6...HEAD)
+
+## [v0.70.6](https://github.com/CosmWasm/wasmd/tree/v0.70.6) (2026-12-05)
+
+[Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.70.5...v0.70.6)
+
+- Bump wasmvm to [v3.0.10](https://github.com/CosmWasm/wasmvm/releases/tag/v3.0.10)
 
 ## [v0.70.5](https://github.com/CosmWasm/wasmd/tree/v0.70.5) (2026-10-09)
 
