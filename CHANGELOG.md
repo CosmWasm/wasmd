@@ -9,6 +9,7 @@
 [Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.54.11...v0.54.12)
 
 - Bump wasmvm to [v2.2.11](https://github.com/CosmWasm/wasmvm/releases/tag/v2.2.11)
+- Bump CometBFT to [v0.38.27](https://github.com/cometbft/cometbft/releases/tag/v0.38.27)
 
 ## [v0.54.11](https://github.com/CosmWasm/wasmd/tree/v0.54.11) (2026-10-09)
 
