@@ -35,10 +35,7 @@ func (r *RawContractMessage) ValidateBasic() error {
 	if r == nil {
 		return ErrEmpty
 	}
-	if !json.Valid(*r) {
-		return ErrInvalid
-	}
-	return nil
+	return validateJSON(*r)
 }
 
 // Bytes returns raw bytes type
