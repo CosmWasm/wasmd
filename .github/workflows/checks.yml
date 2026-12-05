@@ -65,7 +65,7 @@ jobs:
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v8
         with:
-          version: v2.11.3
+          version: v2.4.0
           args: --tests=false --timeout=5m0s
 
   test-cover:
