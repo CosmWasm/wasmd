@@ -15,10 +15,10 @@ RUN apk add git
 WORKDIR /code
 COPY . /code/
 # See https://github.com/CosmWasm/wasmvm/releases
-ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.6/libwasmvm_muslc.aarch64.a /lib/libwasmvm_muslc.aarch64.a
-ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.6/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.x86_64.a
-RUN sha256sum /lib/libwasmvm_muslc.aarch64.a | grep 8402c1a058b42e430fe249427eea39a659314b83f704ce9d1fdee779e06dad8c
-RUN sha256sum /lib/libwasmvm_muslc.x86_64.a | grep dd4beaf9e0092b8f6d398d09015edd400fef656cb0879b09e7441d02451ca03d
+ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvm_muslc.aarch64.a /lib/libwasmvm_muslc.aarch64.a
+ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.x86_64.a
+RUN sha256sum /lib/libwasmvm_muslc.aarch64.a | grep 177f1b69951a4defc78a6f369d040da7e06f40621dfe1c0f95051bf75619f536
+RUN sha256sum /lib/libwasmvm_muslc.x86_64.a | grep 085ee20e04800ea3ef2a0bdf63f88698be052459fad51ec6f5758dab2c796bde
 
 # force it to use static lib (from above) not standard libgo_cosmwasm.so file
 RUN LEDGER_ENABLED=false BUILD_TAGS=muslc LINK_STATICALLY=true make build
