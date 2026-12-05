@@ -29,7 +29,10 @@ require (
 	gopkg.in/yaml.v2 v2.4.0
 )
 
-require github.com/gogo/protobuf v1.3.2
+require (
+	github.com/gogo/protobuf v1.3.2
+	google.golang.org/protobuf v1.36.11
+)
 
 require (
 	cosmossdk.io/api v0.9.2
@@ -229,7 +232,6 @@ require (
 	golang.org/x/time v0.12.0 // indirect
 	google.golang.org/api v0.247.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260114163908-3f89685c29c3 // indirect
-	google.golang.org/protobuf v1.36.11 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	gotest.tools/v3 v3.5.2 // indirect
 	nhooyr.io/websocket v1.8.17 // indirect
