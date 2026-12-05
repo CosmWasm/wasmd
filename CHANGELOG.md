@@ -9,6 +9,8 @@
 [Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.61.16...v0.61.17)
 
 - Bump wasmvm to [v3.0.10](https://github.com/CosmWasm/wasmvm/releases/tag/v3.0.10)
+- Bump cosmos-sdk to [v0.53.9](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.53.9)
+- Bump CometBFT to [v0.38.27](https://github.com/cometbft/cometbft/releases/tag/v0.38.27)
 
 ## [v0.61.16](https://github.com/CosmWasm/wasmd/tree/v0.61.16) (2026-10-09)
 
