@@ -1,5 +1,18 @@
 # Upgrading
 
+## v0.70 to v0.80 (Cosmos SDK v0.54 to v0.55)
+
+The on-chain upgrade name is `v0.80`. For the Cosmos SDK changes, such as the removal of
+`x/protocolpool`, `x/params` and `SIGN_MODE_TEXTUAL`, see the
+[Cosmos SDK v0.55 upgrading guide](https://github.com/cosmos/cosmos-sdk/blob/v0.55.2/UPGRADING.md).
+
+- The x/wasm in-place migration from consensus version 2 to 3 is removed. A chain must run
+  x/wasm at consensus version 3 or higher (wasmd v0.40.0 or later) before this upgrade.
+- `wasm.NewAppModule` and `keeper.NewMigrator` no longer take the legacy `x/params` subspace.
+- ibc-go v11.3.0 keeps the `github.com/cosmos/ibc-go/v11` module path, so IBC imports do not change.
+
+## Upgrade walkthrough
+
 With stargate, we have access to the `x/upgrade` module, which we can use to perform
 inline upgrades. Please first read both the basic 
 [x/upgrade spec](https://github.com/cosmos/cosmos-sdk/blob/31fdee0228bd6f3e787489c8e4434aabc8facb7d/x/upgrade/spec/01_concepts.md)
