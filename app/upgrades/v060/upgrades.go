@@ -14,12 +14,17 @@ import (
 // UpgradeName defines the on-chain upgrade name
 const UpgradeName = "v0.60"
 
+// protocolPoolModuleName is the store name of x/protocolpool, which was removed
+// in Cosmos SDK v0.55. It is kept here so this past upgrade stays unchanged.
+const protocolPoolModuleName = "protocolpool"
+
 var Upgrade = upgrades.Upgrade{
 	UpgradeName:          UpgradeName,
 	CreateUpgradeHandler: CreateUpgradeHandler,
 	StoreUpgrades: storetypes.StoreUpgrades{
 		Added: []string{
 			epochstypes.ModuleName,
+			protocolPoolModuleName,
 		},
 		Deleted: []string{},
 	},
