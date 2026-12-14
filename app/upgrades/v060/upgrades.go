@@ -6,7 +6,6 @@ import (
 	storetypes "github.com/cosmos/cosmos-sdk/store/v2/types"
 	"github.com/cosmos/cosmos-sdk/types/module"
 	epochstypes "github.com/cosmos/cosmos-sdk/x/epochs/types"
-	protocolpooltypes "github.com/cosmos/cosmos-sdk/x/protocolpool/types"
 	upgradetypes "github.com/cosmos/cosmos-sdk/x/upgrade/types"
 
 	"github.com/CosmWasm/wasmd/app/upgrades"
@@ -15,13 +14,17 @@ import (
 // UpgradeName defines the on-chain upgrade name
 const UpgradeName = "v0.60"
 
+// protocolPoolModuleName is the store name of x/protocolpool, which was removed
+// in Cosmos SDK v0.55. It is kept here so this past upgrade stays unchanged.
+const protocolPoolModuleName = "protocolpool"
+
 var Upgrade = upgrades.Upgrade{
 	UpgradeName:          UpgradeName,
 	CreateUpgradeHandler: CreateUpgradeHandler,
 	StoreUpgrades: storetypes.StoreUpgrades{
 		Added: []string{
 			epochstypes.ModuleName,
-			protocolpooltypes.ModuleName,
+			protocolPoolModuleName,
 		},
 		Deleted: []string{},
 	},

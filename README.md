@@ -14,7 +14,7 @@ This code was forked from the `cosmos/gaia` repository as a basis and then we ad
 many gaia-specific files. However, the `wasmd` binary should function just like `gaiad` except for the
 addition of the `x/wasm` module.
 
-**Note**: Requires [Go 1.25+](https://golang.org/dl/)
+**Note**: Requires [Go 1.26+](https://golang.org/dl/)
 
 For critical security issues & disclosure, see [SECURITY.md](SECURITY.md).
 
@@ -55,6 +55,7 @@ The following table shows
 
 | wasmd   | compatible | specified                                                          |
 | ------- | ---------- | ------------------------------------------------------------------ |
+| 0.80.0  | 3.0.x      | [3.0.10](https://github.com/CosmWasm/wasmd/blob/v0.80.0/go.mod#L14) |
 | 0.70.3  | 3.0.x      | [3.0.7](https://github.com/CosmWasm/wasmd/blob/v0.70.3/go.mod#L14)  |
 | 0.61.14 | 3.0.x      | [3.0.7](https://github.com/CosmWasm/wasmd/blob/v0.61.14/go.mod#L8) |
 | 0.60.8  | 2.3.x      | [2.3.4](https://github.com/CosmWasm/wasmd/blob/v0.60.8/go.mod#L8)  |

@@ -2,7 +2,20 @@
 
 ## [Unreleased](https://github.com/CosmWasm/wasmd/tree/HEAD)
 
-[Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.70.6...HEAD)
+[Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.80.0...HEAD)
+
+## [v0.80.0](https://github.com/CosmWasm/wasmd/tree/v0.80.0) (2026-12-14)
+
+[Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.70.6...v0.80.0)
+
+- Bump cosmos-sdk to [v0.55.2](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.55.2) [\#2580](https://github.com/CosmWasm/wasmd/pull/2580)
+- Bump cometbft to [v0.40.1](https://github.com/cometbft/cometbft/releases/tag/v0.40.1) [\#2580](https://github.com/CosmWasm/wasmd/pull/2580)
+- Bump ibc-go to [v11.3.0](https://github.com/cosmos/ibc-go/releases/tag/v11.3.0) [\#2580](https://github.com/CosmWasm/wasmd/pull/2580)
+- Remove `x/protocolpool`; `x/distribution` manages the community pool again [\#2580](https://github.com/CosmWasm/wasmd/pull/2580)
+- Remove `SIGN_MODE_TEXTUAL` from the `wasmd` CLI [\#2580](https://github.com/CosmWasm/wasmd/pull/2580)
+- Remove the x/wasm in-place migration from consensus version 2 to 3 (params out of `x/params`) [\#2580](https://github.com/CosmWasm/wasmd/pull/2580)
+- Add `v0.80` upgrade handler [\#2580](https://github.com/CosmWasm/wasmd/pull/2580)
+- Require Go 1.26.12 [\#2580](https://github.com/CosmWasm/wasmd/pull/2580)
 
 ## [v0.70.6](https://github.com/CosmWasm/wasmd/tree/v0.70.6) (2026-12-05)
 
