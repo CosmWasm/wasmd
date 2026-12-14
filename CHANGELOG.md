@@ -2,7 +2,11 @@
 
 ## [Unreleased](https://github.com/CosmWasm/wasmd/tree/HEAD)
 
-[Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.70.6...HEAD)
+[Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.80.0...HEAD)
+
+## [v0.80.0](https://github.com/CosmWasm/wasmd/tree/v0.80.0) (2026-12-14)
+
+[Full Changelog](https://github.com/CosmWasm/wasmd/compare/v0.70.6...v0.80.0)
 
 - Bump cosmos-sdk to [v0.55.2](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.55.2) [\#2580](https://github.com/CosmWasm/wasmd/pull/2580)
 - Bump cometbft to [v0.40.1](https://github.com/cometbft/cometbft/releases/tag/v0.40.1) [\#2580](https://github.com/CosmWasm/wasmd/pull/2580)

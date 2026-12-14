@@ -1,6 +1,6 @@
 module github.com/CosmWasm/wasmd/tests/system
 
-go 1.26.11
+go 1.26.12
 
 require (
 	cosmossdk.io/math v1.5.3

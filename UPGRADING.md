@@ -9,7 +9,6 @@ The on-chain upgrade name is `v0.80`. For the Cosmos SDK changes, such as the re
 - The x/wasm in-place migration from consensus version 2 to 3 is removed. A chain must run
   x/wasm at consensus version 3 or higher (wasmd v0.40.0 or later) before this upgrade.
 - `wasm.NewAppModule` and `keeper.NewMigrator` no longer take the legacy `x/params` subspace.
-- ibc-go v11.3.0 keeps the `github.com/cosmos/ibc-go/v11` module path, so IBC imports do not change.
 
 ## Upgrade walkthrough
 

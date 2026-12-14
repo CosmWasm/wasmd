@@ -55,6 +55,7 @@ The following table shows
 
 | wasmd   | compatible | specified                                                          |
 | ------- | ---------- | ------------------------------------------------------------------ |
+| 0.80.0  | 3.0.x      | [3.0.10](https://github.com/CosmWasm/wasmd/blob/v0.80.0/go.mod#L14) |
 | 0.70.3  | 3.0.x      | [3.0.7](https://github.com/CosmWasm/wasmd/blob/v0.70.3/go.mod#L14)  |
 | 0.61.14 | 3.0.x      | [3.0.7](https://github.com/CosmWasm/wasmd/blob/v0.61.14/go.mod#L8) |
 | 0.60.8  | 2.3.x      | [2.3.4](https://github.com/CosmWasm/wasmd/blob/v0.60.8/go.mod#L8)  |
