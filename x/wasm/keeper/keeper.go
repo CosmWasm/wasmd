@@ -836,6 +836,21 @@ func (k Keeper) appendToContractHistory(ctx context.Context, contractAddr sdk.Ac
 	return nil
 }
 
+// importContractHistory stores the full code history of a contract that has no history yet.
+// Positions start at 1, the same as appendToContractHistory on an empty history, so the
+// resulting state is identical. It skips the reverse iterator that appendToContractHistory
+// needs to find the last position, which is slow on large genesis imports.
+func (k Keeper) importContractHistory(ctx context.Context, contractAddr sdk.AccAddress, entries []types.ContractCodeHistoryEntry) error {
+	store := k.storeService.OpenKVStore(ctx)
+	for i, e := range entries {
+		key := types.GetContractCodeHistoryElementKey(contractAddr, uint64(i)+1)
+		if err := store.Set(key, k.cdc.MustMarshal(&e)); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 func (k Keeper) GetContractHistory(ctx context.Context, contractAddr sdk.AccAddress) []types.ContractCodeHistoryEntry {
 	prefixStore := prefix.NewStore(runtime.KVStoreAdapter(k.storeService.OpenKVStore(ctx)), types.GetContractCodeHistoryElementPrefix(contractAddr))
 	r := make([]types.ContractCodeHistoryEntry, 0)
@@ -1501,7 +1516,7 @@ func (k Keeper) importContract(ctx context.Context, contractAddr sdk.AccAddress,
 		return err
 	}
 
-	err = k.appendToContractHistory(ctx, contractAddr, historyEntries...)
+	err = k.importContractHistory(ctx, contractAddr, historyEntries)
 	if err != nil {
 		return err
 	}
